@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Netlab — Сетевая безопасность</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="pixel/logo.svg" />
+  <header>
+    <a href="index.html"
+      ><img src="pixel/logo.svg" alt="" /><strong>Netlab</strong></a
+    ><button onclick="document.querySelector('dialog').showModal()">
+      <img src="pixel/book.svg" alt="" /> Справочник
+    </button>
+    <button id="theme" aria-label="Тёмная тема" role="switch"></button>
+  </header>
+  <main></main>
+  <dialog>
+    <form method="dialog"><button>Закрыть ×</button></form>
+    <h2>Сетевые протоколы</h2>
+    <p>
+      DNS — имена и адреса · DHCP — настройки сети · ARP — поиск MAC по IPv4 ·
+      ICMP — диагностика · NTP — время.
+    </p>
+    <p>
+      TCP обеспечивает доставку по порядку. UDP передаёт отдельные датаграммы.
+      TLS защищает данные в пути.
+    </p>
+    <h2>iptables</h2>
+    <p>iptables -A INPUT -p tcp --dport 443 -j ACCEPT</p>
+    <p>
+      -A добавляет правило в конец цепочки. INPUT — входящий трафик, OUTPUT —
+      исходящий, FORWARD — транзитный.
+    </p>
+    <p>
+      -p задаёт протокол, --dport — порт назначения, -j — действие. ACCEPT
+      пропускает пакет, DROP молча отбрасывает, REJECT отправляет отказ.
+    </p>
+    <p>SSH 22 · DNS 53 · HTTP 80 · NTP 123 · HTTPS 443 · SMTP 25</p>
+  </dialog>
+  <script src="app.js"></script>
+</html>
